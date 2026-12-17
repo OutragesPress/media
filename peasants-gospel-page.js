@@ -71,28 +71,28 @@ document.title = 'The Peasants\u2019 Gospel | Outrages Press';
 var loop = c[0].querySelector('img');
 loop.src = G + 'peasants-gospel-loop-en-wide.webp';
 loop.alt = 'Animation: rows of circles in the 1929 reprint give way to the uncensored 1910 text';
-c[0].querySelector('p').textContent = 'From the censored 1929 reprint to the 1910 original';
+c[0].querySelector('p').textContent = 'From the censored 1929 reprint back to the 1910 original';
 h1.textContent = 'The Peasants\u2019 Gospel';
 h1.style.letterSpacing = '.02em';
-c[2].querySelector('h2').textContent = 'Japanese\u2013English edition, in preparation';
-['Planned for autumn 2027', 'Japanese and English', 'Stitched by hand'].forEach(function (t, i) { c[2].querySelectorAll('span')[i].textContent = t; });
-c[3].innerHTML = p('<em>The Peasants\u2019 Gospel</em> was published in 1910 by the Meiji anarchist Akabane Hajime (pen name Ganketsu). I\u2019m preparing a Japanese\u2013English edition at Outrages Press, my small press and bindery in Sheffield, England.') +
-p('As far as I can confirm, it\u2019s the first complete English translation. Preorders aren\u2019t open yet.');
+c[2].querySelector('h2').textContent = 'A Japanese\u2013English edition, in the works';
+['Due autumn 2027', 'Japanese and English', 'Hand-stitched'].forEach(function (t, i) { c[2].querySelectorAll('span')[i].textContent = t; });
+c[3].innerHTML = p('In 1910 the Meiji anarchist Akabane Hajime, who wrote as Ganketsu, published <em>The Peasants\u2019 Gospel</em>. I\u2019m now making a Japanese\u2013English edition here at Outrages Press, my one-person press and bindery in Sheffield.') +
+p('As far as I can tell, this will be its first complete English translation. Preorders aren\u2019t open yet, but you can ask to hear when they are.');
 var about = sec(c[4]);
 about.querySelector('h3').textContent = 'About The Peasants\u2019 Gospel';
 about.querySelector('img').alt = 'Cover of the 1929 reprint, with a portrait of Akabane Hajime, arms folded';
 about.querySelector('div p').innerHTML = 'Cover of the 1929 reprint (source: <a href="https://dl.ndl.go.jp/pid/1138216">National Diet Library</a>)';
 var ap = about.querySelectorAll(':scope > p');
-ap[0].textContent = 'It\u2019s a pamphlet written for farmers in plain, spoken language. Akabane was arrested over its publication and died in Chiba Prison in 1912.';
-ap[1].textContent = 'The 1929 reprint had many censored and deleted passages. This edition is based on the 1910 first edition and restores what was lost.';
+ap[0].textContent = 'Akabane wrote this pamphlet for farmers, in plain, spoken language. He was arrested for publishing it and died in Chiba Prison in 1912.';
+ap[1].textContent = 'When it was reprinted in 1929, many passages were censored or cut. This edition goes back to the 1910 original and puts them back.';
 var book = sec(c[5]);
 book.querySelector('h3').textContent = 'What\u2019s in the book';
-['Modern Japanese and English side by side', 'Three letters Akabane sent from prison, in Japanese and English', 'An introduction to the background and what it means today, in English', 'Japanese stab binding with folded pages, each copy stitched by hand'].forEach(function (t, i) { book.querySelectorAll('li')[i].textContent = t; });
-book.querySelector(':scope > p').innerHTML = 'The translation is still being checked and reviewed.';
+['Modern Japanese and English, side by side', 'Three letters Akabane sent from prison, in both languages', 'An introduction in English: the story behind the text, and why it still matters', 'Japanese stab binding with folded pages, every copy stitched by hand'].forEach(function (t, i) { book.querySelectorAll('li')[i].textContent = t; });
+book.querySelector(':scope > p').innerHTML = 'I\u2019m still checking and revising the translation.';
 var shops = sec(c[6]);
 shops.querySelector('h3').textContent = 'For bookshops and reading groups';
 var sp = shops.querySelectorAll(':scope > p');
-sp[0].textContent = 'If you\u2019d like to stock it in your shop or use it in a reading group, please get in touch, in English or Japanese.';
+sp[0].textContent = 'Want to stock the book, or read it with your group? I\u2019d love to hear from you, in English or Japanese.';
 sp[1].innerHTML = 'Email: <a href="mailto:info@outragespress.uk">info@outragespress.uk</a>';
 for (var i = c.length - 1; i > 6; i--) box.removeChild(c[i]);
 }
@@ -106,7 +106,7 @@ return '<label style="flex:1 1 ' + (wide ? '100%' : '240px') + ';min-width:0;fon
 function build(kind, fields, note) {
 var f = document.createElement('form');
 f.style.cssText = 'display:flex;flex-wrap:wrap;gap:14px 16px;margin:18px 0 0';
-f.innerHTML = fields + '<p style="flex:1 1 100%;margin:0;font-size:14px;line-height:1.6">' + note + '</p><button type="submit" style="margin:0 auto;padding:12px 30px;background:#e3b04b;color:#2f3a2d;border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer">' + (ja ? '内容を確認する' : 'Next: check and send') + '</button>';
+f.innerHTML = fields + '<p style="flex:1 1 100%;margin:0;font-size:14px;line-height:1.6">' + note + '</p><button type="submit" style="margin:0 auto;padding:12px 30px;background:#e3b04b;color:#2f3a2d;border:0;border-radius:3px;font:inherit;font-weight:700;cursor:pointer">' + (ja ? '内容を確認する' : 'Check and send') + '</button>';
 f.onsubmit = function () {
 function v(n) { return f.elements[n] ? f.elements[n].value.trim() : ''; }
 var msg = kind === 'preorder' ? 'Please email me when preorders open for The Peasants\u2019 Gospel.' : 'I\u2019d like to stock The Peasants\u2019 Gospel.\n\nShop or group: ' + v('shop') + '\nTown and country: ' + v('place') + (v('note') ? '\n\n' + v('note') : '');
@@ -129,16 +129,16 @@ var h = box.children[5].querySelector('h3').cloneNode(true);
 h.textContent = ja ? '予約開始のお知らせ' : 'Hear when preorders open';
 var p = document.createElement('p');
 p.style.cssText = 'margin:0;line-height:1.85';
-p.textContent = ja ? '予約の受付が始まりましたら、メールでお知らせします。' : 'Leave your details and I\u2019ll email you when preorders open.';
+p.textContent = ja ? '予約の受付が始まりましたら、メールでお知らせします。' : 'Leave your name and email and I\u2019ll let you know as soon as they do.';
 var need = ja ? '（必須）' : '';
 var opt = ja ? '（任意）' : ' (optional)';
 inner.appendChild(tile);
 inner.appendChild(h);
 inner.appendChild(p);
-inner.appendChild(build('preorder', field('name', (ja ? 'お名前' : 'Name') + need, 'text', true) + field('email', (ja ? 'メールアドレス' : 'Email') + need, 'email', true), ja ? 'いただいた情報は、予約開始のお知らせにのみ使用します。' : 'I\u2019ll only use your details to tell you about preorders for this book.'));
+inner.appendChild(build('preorder', field('name', (ja ? 'お名前' : 'Name') + need, 'text', true) + field('email', (ja ? 'メールアドレス' : 'Email') + need, 'email', true), ja ? 'いただいた情報は、予約開始のお知らせにのみ使用します。' : 'I\u2019ll only use your details for this.'));
 pre.appendChild(inner);
 box.insertBefore(pre, shops);
-shops.firstElementChild.appendChild(build('stockist', field('shop', (ja ? '店名・団体名' : 'Shop or group') + need, 'text', true) + field('place', (ja ? '所在地（市区町村・国）' : 'Town and country') + need, 'text', true) + field('name', (ja ? 'ご担当者名' : 'Your name') + need, 'text', true) + field('email', (ja ? 'メールアドレス' : 'Email') + need, 'email', true) + field('note', (ja ? 'ご質問・ご要望' : 'Questions') + opt, 'area', false, true), ja ? 'いただいた情報は、お取り扱いについてのご連絡にのみ使用します。' : 'I\u2019ll only use your details to reply about stocking this book.'));
+shops.firstElementChild.appendChild(build('stockist', field('shop', (ja ? '店名・団体名' : 'Shop or group') + need, 'text', true) + field('place', (ja ? '所在地（市区町村・国）' : 'Town and country') + need, 'text', true) + field('name', (ja ? 'ご担当者名' : 'Your name') + need, 'text', true) + field('email', (ja ? 'メールアドレス' : 'Email') + need, 'email', true) + field('note', (ja ? 'ご質問・ご要望' : 'Questions') + opt, 'area', false, true), ja ? 'いただいた情報は、お取り扱いについてのご連絡にのみ使用します。' : 'I\u2019ll only use your details to reply to you.'));
 }
 
 function contactPage() {
