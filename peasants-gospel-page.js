@@ -17,7 +17,7 @@ try { if (!test && localStorage.getItem(KEY)) return; } catch (e) {}
 var atTop = window.pageYOffset < 5;
 var bar = document.createElement('div');
 bar.lang = ja ? 'ja' : 'en';
-bar.style.cssText = 'position:relative;box-sizing:border-box;padding:10px 42px;background:#c9cac4;color:#2f3a2d;text-align:center;overflow:hidden';
+bar.style.cssText = 'position:relative;flex:0 0 auto;width:100%;box-sizing:border-box;padding:10px 42px;background:#c9cac4;color:#2f3a2d;text-align:center;overflow:hidden';
 var link = document.createElement('a');
 link.href = PAGE;
 link.style.cssText = 'display:block;color:#2f3a2d;text-decoration:none;font-weight:800;line-height:1.3;white-space:nowrap';
@@ -29,6 +29,7 @@ return s;
 });
 function fit() {
 var room = bar.clientWidth - 84;
+if (room < 100) return;
 var two = bar.clientWidth < 760;
 lines.forEach(function (s, i) {
 s.style.cssText = 'display:inline-block;font-size:100px;margin:0';
