@@ -143,6 +143,11 @@ shops.firstElementChild.appendChild(build('stockist', field('shop', (ja ? 'Â∫óÂê
 
 function contactPage() {
 var d;
+Array.prototype.forEach.call(document.querySelectorAll('main form input, main form textarea'), function (x) {
+x.style.setProperty('color', '#222', 'important');
+x.style.setProperty('-webkit-text-fill-color', '#222', 'important');
+x.style.setProperty('caret-color', '#222', 'important');
+});
 try { d = JSON.parse(sessionStorage.getItem('op-form')); sessionStorage.removeItem('op-form'); } catch (e) {}
 var form = document.querySelector('main form');
 if (!d || !form) return;
