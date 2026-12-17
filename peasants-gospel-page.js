@@ -16,12 +16,13 @@ var ja = location.hash === '#ja' || (location.hash !== '#en' && isJa());
 try { if (!test && localStorage.getItem(KEY)) return; } catch (e) {}
 var atTop = window.pageYOffset < 5;
 var bar = document.createElement('div');
-bar.lang = ja ? 'ja' : 'en';
+bar.lang = 'ja';
 bar.style.cssText = 'position:relative;flex:0 0 auto;width:100%;box-sizing:border-box;padding:10px 42px;background:#c9cac4;color:#2f3a2d;text-align:center;overflow:hidden';
 var link = document.createElement('a');
 link.href = PAGE;
+if (!ja) link.title = 'The Peasants\u2019 Gospel: Japanese\u2013English edition, in preparation';
 link.style.cssText = 'display:block;color:#2f3a2d;text-decoration:none;font-weight:800;line-height:1.3;white-space:nowrap';
-var lines = (ja ? ['日本語のご案内はこちら', '『農民の福音』日英対訳版'] : ['The Peasants\u2019 Gospel', 'Japanese\u2013English edition']).map(function (t) {
+var lines = (ja ? ['日本語のご案内はこちら', '『農民の福音』日英対訳版'] : ['『農民の福音』', '日英対訳版 準備中']).map(function (t) {
 var s = document.createElement('span');
 s.textContent = t;
 link.appendChild(s);
