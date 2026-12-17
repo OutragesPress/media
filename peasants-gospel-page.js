@@ -177,6 +177,9 @@ box.insertBefore(h1, box.children[1]);
 var ja = location.hash === '#ja' || (location.hash !== '#en' && isJa());
 if (!ja) { try { english(box, h1); } catch (e) {} }
 try { forms(box, ja); } catch (e) {}
+if (box.children[3]) Array.prototype.forEach.call(box.children[3].querySelectorAll('p'), function (x) {
+[['text-align', 'center'], ['font-size', '16px'], ['max-width', 'none'], ['margin', '0 0 12px']].forEach(function (r) { x.style.setProperty(r[0], r[1], 'important'); });
+});
 var sw = document.createElement('p');
 sw.style.cssText = 'margin:8px 0 0;text-align:center;font-size:15px';
 sw.innerHTML = ja ? '<a href="#en" lang="en">Read in English</a>' : '<a href="#ja" lang="ja">日本語で読む</a>';
